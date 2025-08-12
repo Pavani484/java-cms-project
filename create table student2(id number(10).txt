@@ -1,0 +1,8 @@
+create table student2(id number(10)primary key,ssname varchar2(10),bid number(10) REFERENCES branch(bid),sid number(10) REFERENCES section(sid),yid number(10) REFERENCES year(yid),gid number(10) REFERENCES gender(gid),dob date,cid number(10) REFERENCES category(cid),rid number(10) REFERENCES religion(rid),scaste varchar2(10),semail varchar2(30),scon number(10),nid number(10) REFERENCES nation(nid),ad number(15),bgid number(10) REFERENCES blood(bgid),a date,fn varchar2(20),fc number(10),fo varchar2(20),mn varchar2(10),mc number(10),mo varchar2(15),ca varchar2(20),pa varchar2(20),ban number(20),bn varchar2(20),ifsc number(15),psd varchar2(20));
+
+insert into student2 values(1,'G.Pavani',1,1,2,2,TO_Date('10/7/2005','DD/MM/YYYY'),1,1,'oc','pavani@gmail.com',345678,1,234567,1,TO_Date('7/8/2023','DD/MM/YYYY'),'G.Surendra Reddy',345678923,'farmer','G.Nirmala',2347899,'house maker','ktr','ktr',356789,'SBI',45679,'sgjc');
+
+insert into student2 values(2,'G.Pavana',1,1,2,2,TO_Date('10/3/2004','DD/MM/YYYY'),1,1,'oc','pavana@gmail.com',985678,1,256567,2,TO_Date('7/8/2023','DD/MM/YYYY'),'G.Reddy',5698745,'software','G.rupa',245879,'accounter','mpl','mpl',3589452,'union',44896532,'model');
+
+select id, ssname, bname,sname,y,gname,dob,cname,rname,scaste,semail,scon,name,ad,bgname,a,fn,fc,fo,mn,mc,mo,ca,pa,ban,bn,ifsc,psd from student2 join branch on student2.bid=branch.bid join section on student2.sid=section.sid join year on student2.yid=year.yid join gender on student2.gid=gender.gid join category on student2.cid=category.cid join religion on student2.rid=religion.rid join nation on student2.nid=nation.nid join blood on student2.bgid=blood.bgid;
+
